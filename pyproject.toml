@@ -1,0 +1,18 @@
+[tool.pytest.ini_options]
+testpaths = ["."]
+norecursedirs = [".venv", ".git", "htmlcov", "__pycache__", "app"]
+addopts = "-q --strict-markers --cov=medarchve --cov-report=term-missing"
+python_files = ["test_*.py"]
+
+[tool.coverage.run]
+branch = true
+source = ["medarchve"]
+# Tkinter-интерфейс проверяется смоук-тестами и вручную, поэтому
+# покрытие считается по бизнес-логике: auth, validators, repository, database.
+omit = ["*/medarchve/ui/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]
