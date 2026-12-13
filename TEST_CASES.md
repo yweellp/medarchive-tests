@@ -89,6 +89,27 @@
 | TC-TASK-10 | `test_task_stats_are_zero_without_tasks` | пустое состояние счётчиков | API |
 | TC-TASK-11 | `test_recommendations_are_scoped_to_user` | рекомендации только своего пользователя | API |
 
+## Напоминания о приёме лекарств (`test_reminders.py`)
+
+| ID | Тест | Проверяет | Тип |
+|---|---|---|---|
+| TC-INTAKE-01 | `test_default_times_by_frequency` | время по кратности 1/2/3 раза | API |
+| TC-INTAKE-02 | `test_explicit_times_have_priority` | явное время в тексте важнее | API |
+| TC-INTAKE-03 | `test_unclear_frequency_means_one_morning_dose` | неясная кратность → 09:00 | API |
+| TC-INTAKE-04 | `test_schedule_uses_course_period` | курсы вне периода не попадают | API |
+| TC-INTAKE-05 | `test_schedule_statuses_during_day` | статусы «пора принять» и «ожидается» | API |
+| TC-INTAKE-06 | `test_late_dose_becomes_missed` | просроченный приём | API |
+| TC-INTAKE-07 | `test_past_and_future_days` | расписание прошлых и будущих дней | API |
+| TC-INTAKE-08 | `test_weekly_course_only_on_start_weekday` | курс «раз в неделю» | API |
+| TC-INTAKE-09 | `test_mark_intake_is_idempotent` | повторная отметка без дублей | API |
+| TC-INTAKE-10 | `test_toggle_intake_marks_and_unmarks` | отметка и её снятие | API |
+| TC-INTAKE-11 | `test_invalid_slot_is_rejected` | неверное время приёма | API |
+| TC-INTAKE-12 | `test_foreign_prescription_is_not_accessible` | чужие назначения недоступны | API |
+| TC-INTAKE-13 | `test_deleting_prescription_removes_intake_log` | каскадное удаление отметок | API |
+| TC-INTAKE-14 | `test_intake_stats_counts_and_next_time` | счётчики и ближайший приём | API |
+| TC-INTAKE-15 | `test_intake_stats_are_empty_without_prescriptions` | пустое состояние сводки | API |
+| TC-INTAKE-16 | `test_due_intakes_returns_only_due_slots` | только приёмы, которые пора принять | API |
+
 ## База данных и справочники (`test_database_demo.py`)
 
 | ID | Тест | Проверяет | Тип |
@@ -121,8 +142,8 @@
 ## Итог прогона
 
 ```
-75 passed in 8.86s
-TOTAL 529 statements, 20 missed, 95% coverage (бизнес-логика)
+91 passed in 10.80s
+TOTAL 620 statements, 22 missed, 95% coverage (бизнес-логика)
 ```
 
 Покрытие считается по модулям `auth`, `validators`, `repository`,

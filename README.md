@@ -14,6 +14,7 @@ medarchive-tests/
 ├── test_validators.py           # даты, телефон, логин, пароль, период
 ├── test_repository.py           # CRUD, изоляция пользователей, каскады, вложения
 ├── test_plan_tasks.py           # задачи плана лечения: CRUD, прогресс, просрочки
+├── test_reminders.py            # напоминания: расписание, отметки, сводки
 ├── test_ui_assets.py            # иконки и встроенное руководство
 ├── test_test_infrastructure.py  # проверки самой тестовой базы
 ├── TEST_CASES.md                # таблица тест-кейсов для отчёта
