@@ -2,7 +2,6 @@
 import medarchve.validators as validators
 import medarchve.repository as repository
 
-
 def test_validators_functions_exist():
     for name in (
         "validate_login",
